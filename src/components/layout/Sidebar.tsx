@@ -1,4 +1,3 @@
-
 import {
   LayoutDashboard,
   Users,
@@ -67,10 +66,15 @@ function Sidebar() {
             );
           })}
 
-          <div className="sidebar-link" style={{ opacity: 0.5 }}>
+          <NavLink
+            to="/stocks"
+            className={({ isActive }) =>
+              `sidebar-link ${isActive ? "active" : ""}`
+            }
+          >
             <Package size={19} />
-            <span>Stocks (Coming Soon)</span>
-          </div>
+            <span>Stocks</span>
+          </NavLink>
 
           <div className="sidebar-link" style={{ opacity: 0.5 }}>
             <ClipboardList size={19} />
@@ -80,11 +84,7 @@ function Sidebar() {
       </div>
 
       <div className="sidebar-bottom">
-        <button
-          type="button"
-          className="sidebar-link"
-          onClick={handleLogout}
-        >
+        <button type="button" className="sidebar-link" onClick={handleLogout}>
           <LogOut size={19} />
           <span>Logout</span>
         </button>

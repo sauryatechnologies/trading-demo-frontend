@@ -1,16 +1,11 @@
-
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Navigate,
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import LoginPage from "./features/auth/LoginPage";
 import ProtectedRoute from "./features/auth/ProtectedRoute";
 import AdminLayout from "./layouts/AdminLayout";
 import DashboardPage from "./features/dashboard/DashboardPage";
 import CustomersPage from "./features/customers/CustomersPage";
+import StocksPage from "./features/stocks/StocksPage";
 
 import "./App.css";
 
@@ -35,6 +30,15 @@ function App() {
             element={
               <AdminLayout>
                 <CustomersPage />
+              </AdminLayout>
+            }
+          />
+
+          <Route
+            path="/stocks"
+            element={
+              <AdminLayout>
+                <StocksPage />
               </AdminLayout>
             }
           />
