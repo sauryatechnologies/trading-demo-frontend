@@ -1,3 +1,4 @@
+
 import {
   LayoutDashboard,
   Users,
@@ -11,6 +12,8 @@ import { logoutAdmin } from "../../features/auth/authService";
 const menuItems = [
   { label: "Dashboard", icon: LayoutDashboard, path: "/" },
   { label: "Customers", icon: Users, path: "/customers" },
+  { label: "Stocks", icon: Package, path: "/stocks" },
+  { label: "Orders", icon: ClipboardList, path: "/orders" },
 ];
 
 function Sidebar() {
@@ -65,21 +68,6 @@ function Sidebar() {
               </NavLink>
             );
           })}
-
-          <NavLink
-            to="/stocks"
-            className={({ isActive }) =>
-              `sidebar-link ${isActive ? "active" : ""}`
-            }
-          >
-            <Package size={19} />
-            <span>Stocks</span>
-          </NavLink>
-
-          <div className="sidebar-link" style={{ opacity: 0.5 }}>
-            <ClipboardList size={19} />
-            <span>Orders (Coming Soon)</span>
-          </div>
         </nav>
       </div>
 
