@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import LoginPage from "./features/auth/LoginPage";
@@ -6,6 +7,7 @@ import AdminLayout from "./layouts/AdminLayout";
 import DashboardPage from "./features/dashboard/DashboardPage";
 import CustomersPage from "./features/customers/CustomersPage";
 import StocksPage from "./features/stocks/StocksPage";
+import OrdersPage from "./features/orders/OrdersPage";
 
 import "./App.css";
 
@@ -39,6 +41,15 @@ function App() {
             element={
               <AdminLayout>
                 <StocksPage />
+              </AdminLayout>
+            }
+          />
+
+          <Route
+            path="/orders"
+            element={
+              <AdminLayout>
+                <OrdersPage />
               </AdminLayout>
             }
           />
