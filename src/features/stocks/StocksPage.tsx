@@ -1,5 +1,14 @@
+
 import { useEffect, useMemo, useState } from "react";
-import { Search, Package, RefreshCw, Plus, Pencil, Ban } from "lucide-react";
+import {
+  Search,
+  Package,
+  RefreshCw,
+  Plus,
+  Pencil,
+  Ban,
+  CheckCircle,
+} from "lucide-react";
 
 import StockForm from "./StockForm";
 
@@ -8,9 +17,12 @@ import {
   createStock,
   updateStock,
   deactivateStock,
+  reactivateStock,
   type Stock,
   type CreateStockRequest,
 } from "./stockService";
+
+type StockStatus = "active" | "inactive";
 
 function StocksPage() {
   const [stocks, setStocks] = useState<Stock[]>([]);
@@ -19,13 +31,14 @@ function StocksPage() {
   const [error, setError] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [editingStock, setEditingStock] = useState<Stock | null>(null);
+  const [stockStatus, setStockStatus] = useState<StockStatus>("active");
 
   async function fetchStocks() {
     try {
       setLoading(true);
       setError("");
 
-      const data = await getAllStocks();
+      const data = await getAllStocks(stockStatus === "active");
       setStocks(data);
     } catch (err) {
       console.error("Stock API error:", err);
@@ -36,17 +49,32 @@ function StocksPage() {
   }
 
   async function handleCreateStock(stockData: CreateStockRequest) {
-    await createStock(stockData);
-    setShowForm(false);
-    await fetchStocks();
+    try {
+      await createStock(stockData);
+      setShowForm(false);
+
+      if (stockStatus !== "active") {
+        setStockStatus("active");
+      } else {
+        await fetchStocks();
+      }
+    } catch (err) {
+      console.error("Create stock error:", err);
+      setError("Unable to create stock. Please try again.");
+    }
   }
 
   async function handleUpdateStock(stockData: CreateStockRequest) {
     if (!editingStock) return;
 
-    await updateStock(editingStock.id, stockData);
-    setEditingStock(null);
-    await fetchStocks();
+    try {
+      await updateStock(editingStock.id, stockData);
+      setEditingStock(null);
+      await fetchStocks();
+    } catch (err) {
+      console.error("Update stock error:", err);
+      setError("Unable to update stock. Please try again.");
+    }
   }
 
   async function handleDeactivateStock(stockId: string) {
@@ -65,9 +93,25 @@ function StocksPage() {
     }
   }
 
+  async function handleReactivateStock(stockId: string) {
+    const confirmed = window.confirm(
+      "Are you sure you want to activate this stock?",
+    );
+
+    if (!confirmed) return;
+
+    try {
+      await reactivateStock(stockId);
+      await fetchStocks();
+    } catch (err) {
+      console.error("Reactivate stock error:", err);
+      setError("Unable to activate stock. Please try again.");
+    }
+  }
+
   useEffect(() => {
     fetchStocks();
-  }, []);
+  }, [stockStatus]);
 
   const filteredStocks = useMemo(() => {
     const searchText = search.toLowerCase().trim();
@@ -159,6 +203,24 @@ function StocksPage() {
         </button>
       </div>
 
+      <div className="stock-status-filter">
+        <button
+          type="button"
+          className={stockStatus === "active" ? "selected" : ""}
+          onClick={() => setStockStatus("active")}
+        >
+          Active Stocks
+        </button>
+
+        <button
+          type="button"
+          className={stockStatus === "inactive" ? "selected" : ""}
+          onClick={() => setStockStatus("inactive")}
+        >
+          Inactive Stocks
+        </button>
+      </div>
+
       {error && <div className="customers-error">{error}</div>}
 
       <div className="stocks-table-container">
@@ -166,7 +228,9 @@ function StocksPage() {
           <div className="customers-message">Loading stocks...</div>
         ) : filteredStocks.length === 0 ? (
           <div className="customers-message">
-            {search ? "No matching stocks found." : "No stocks found."}
+            {search
+              ? "No matching stocks found."
+              : `No ${stockStatus} stocks found.`}
           </div>
         ) : (
           <table className="stocks-table">
@@ -205,26 +269,39 @@ function StocksPage() {
 
                   <td>
                     <div className="stock-row-actions">
-                      <button
-                        type="button"
-                        className="secondary-button"
-                        onClick={() => {
-                          setShowForm(false);
-                          setEditingStock(stock);
-                        }}
-                      >
-                        <Pencil size={15} />
-                        Edit
-                      </button>
+                      {stock.isActive ? (
+                        <>
+                          <button
+                            type="button"
+                            className="secondary-button"
+                            onClick={() => {
+                              setShowForm(false);
+                              setEditingStock(stock);
+                            }}
+                          >
+                            <Pencil size={15} />
+                            Edit
+                          </button>
 
-                      <button
-                        type="button"
-                        className="danger-button"
-                        onClick={() => handleDeactivateStock(stock.id)}
-                      >
-                        <Ban size={15} />
-                        Deactivate
-                      </button>
+                          <button
+                            type="button"
+                            className="danger-button"
+                            onClick={() => handleDeactivateStock(stock.id)}
+                          >
+                            <Ban size={15} />
+                            Deactivate
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          type="button"
+                          className="secondary-button"
+                          onClick={() => handleReactivateStock(stock.id)}
+                        >
+                          <CheckCircle size={15} />
+                          Activate
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>
