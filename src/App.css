@@ -1128,3 +1128,41 @@
 .stock-row-actions svg {
   flex-shrink: 0;
 }
+
+
+/* Stock Active / Inactive Filter */
+
+.stock-status-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.stock-status-filter button {
+  padding: 10px 18px;
+  border: 1px solid #dce1e8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.stock-status-filter button:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.stock-status-filter button.selected {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.stock-status-filter button.selected:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}

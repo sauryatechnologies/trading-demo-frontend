@@ -21,21 +21,6 @@ interface ApiResponse<T> {
   data: T;
 }
 
-export async function getAllStocks(): Promise<Stock[]> {
-  const accessToken = localStorage.getItem("accessToken");
-
-  const response = await api.get<ApiResponse<Stock[]>>(
-    "/stocks",
-    {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-    }
-  );
-
-  return response.data.data;
-}
-
 export interface CreateStockRequest {
   symbol: string;
   companyName: string;
@@ -44,6 +29,29 @@ export interface CreateStockRequest {
   currentPrice: number;
 }
 
+export type UpdateStockRequest = Partial<CreateStockRequest>;
+
+// Get stocks by active/inactive status
+export async function getAllStocks(
+  isActive?: boolean
+): Promise<Stock[]> {
+  const accessToken = localStorage.getItem("accessToken");
+
+  const response = await api.get<ApiResponse<Stock[]>>(
+    "/stocks",
+    {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+      params:
+        isActive === undefined ? {} : { isActive },
+    }
+  );
+
+  return response.data.data;
+}
+
+// Create stock
 export async function createStock(
   stockData: CreateStockRequest
 ): Promise<Stock> {
@@ -62,9 +70,7 @@ export async function createStock(
   return response.data.data;
 }
 
-
-export type UpdateStockRequest = Partial<CreateStockRequest>;
-
+// Update stock
 export async function updateStock(
   stockId: string,
   stockData: UpdateStockRequest
@@ -84,7 +90,10 @@ export async function updateStock(
   return response.data.data;
 }
 
-export async function deactivateStock(stockId: string): Promise<void> {
+// Deactivate stock
+export async function deactivateStock(
+  stockId: string
+): Promise<void> {
   const accessToken = localStorage.getItem("accessToken");
 
   await api.delete(`/stocks/${stockId}`, {
@@ -92,4 +101,23 @@ export async function deactivateStock(stockId: string): Promise<void> {
       Authorization: `Bearer ${accessToken}`,
     },
   });
+}
+
+// Reactivate stock
+export async function reactivateStock(
+  stockId: string
+): Promise<Stock> {
+  const accessToken = localStorage.getItem("accessToken");
+
+  const response = await api.patch<ApiResponse<Stock>>(
+    `/stocks/${stockId}/reactivate`,
+    {},
+    {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+    }
+  );
+
+  return response.data.data;
 }
