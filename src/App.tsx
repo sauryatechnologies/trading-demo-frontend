@@ -1,13 +1,38 @@
 
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+
+import LoginPage from "./features/auth/LoginPage";
+import ProtectedRoute from "./features/auth/ProtectedRoute";
 import AdminLayout from "./layouts/AdminLayout";
 import DashboardPage from "./features/dashboard/DashboardPage";
+
 import "./App.css";
 
 function App() {
   return (
-    <AdminLayout>
-      <DashboardPage />
-    </AdminLayout>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+
+        <Route element={<ProtectedRoute />}>
+          <Route
+            path="/"
+            element={
+              <AdminLayout>
+                <DashboardPage />
+              </AdminLayout>
+            }
+          />
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
