@@ -6,6 +6,8 @@ import {
   ClipboardList,
   LogOut,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { logoutAdmin } from "../../features/auth/authService";
 
 const menuItems = [
   { label: "Dashboard", icon: LayoutDashboard },
@@ -15,6 +17,26 @@ const menuItems = [
 ];
 
 function Sidebar() {
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    const refreshToken = localStorage.getItem("refreshToken");
+
+    try {
+      if (refreshToken) {
+        await logoutAdmin(refreshToken);
+      }
+    } catch (error) {
+      console.error("Backend logout failed:", error);
+    } finally {
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
+      localStorage.removeItem("adminUser");
+
+      navigate("/login", { replace: true });
+    }
+  }
+
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
@@ -47,10 +69,15 @@ function Sidebar() {
       </div>
 
       <div className="sidebar-bottom">
-        <a href="#" className="sidebar-link">
+        <button
+          type="button"
+          className="sidebar-link"
+          onClick={handleLogout}
+        >
           <LogOut size={19} />
           <span>Logout</span>
-        </a>
+        </button>
+
         <div className="sidebar-version">Trading Platform v1.0</div>
       </div>
     </aside>
