@@ -581,3 +581,198 @@
   opacity: 0.65;
   cursor: not-allowed;
 }
+
+
+/* Customer Management */
+
+.customers-count {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.customers-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.customers-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 350px;
+  max-width: 100%;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  color: #9ca3af;
+}
+
+.customers-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: #111827;
+  background: transparent;
+}
+
+.refresh-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.refresh-button:hover {
+  background: #f8fafc;
+}
+
+.refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.customers-table-container {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+}
+
+.customers-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.customers-table th {
+  padding: 16px 18px;
+  background: #f8fafc;
+  border-bottom: 1px solid #edf0f5;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.customers-table td {
+  padding: 17px 18px;
+  border-bottom: 1px solid #f1f3f7;
+  color: #475569;
+  font-size: 12px;
+}
+
+.customers-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.customers-table tbody tr:hover {
+  background: #fafbff;
+}
+
+.customer-name {
+  color: #111827;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.customer-email {
+  margin-top: 5px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.customer-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.status-active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-suspended {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.customer-action {
+  min-width: 75px;
+  padding: 8px 11px;
+  border: none;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.suspend-action {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.activate-action {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.customer-action:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.customers-message {
+  padding: 45px 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.customers-error {
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .customers-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .customers-search {
+    width: 100%;
+  }
+
+  .refresh-button {
+    align-self: flex-end;
+  }
+}

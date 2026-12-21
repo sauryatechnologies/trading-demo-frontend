@@ -10,6 +10,7 @@ import LoginPage from "./features/auth/LoginPage";
 import ProtectedRoute from "./features/auth/ProtectedRoute";
 import AdminLayout from "./layouts/AdminLayout";
 import DashboardPage from "./features/dashboard/DashboardPage";
+import CustomersPage from "./features/customers/CustomersPage";
 
 import "./App.css";
 
@@ -25,6 +26,15 @@ function App() {
             element={
               <AdminLayout>
                 <DashboardPage />
+              </AdminLayout>
+            }
+          />
+
+          <Route
+            path="/customers"
+            element={
+              <AdminLayout>
+                <CustomersPage />
               </AdminLayout>
             }
           />
