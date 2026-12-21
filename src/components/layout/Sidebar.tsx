@@ -6,14 +6,12 @@ import {
   ClipboardList,
   LogOut,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { logoutAdmin } from "../../features/auth/authService";
 
 const menuItems = [
-  { label: "Dashboard", icon: LayoutDashboard },
-  { label: "Customers", icon: Users },
-  { label: "Stocks", icon: Package },
-  { label: "Orders", icon: ClipboardList },
+  { label: "Dashboard", icon: LayoutDashboard, path: "/" },
+  { label: "Customers", icon: Users, path: "/customers" },
 ];
 
 function Sidebar() {
@@ -51,20 +49,33 @@ function Sidebar() {
         <span className="sidebar-label">MENU</span>
 
         <nav>
-          {menuItems.map((item, index) => {
+          {menuItems.map((item) => {
             const Icon = item.icon;
 
             return (
-              <a
-                href="#"
+              <NavLink
+                to={item.path}
                 key={item.label}
-                className={`sidebar-link ${index === 0 ? "active" : ""}`}
+                end={item.path === "/"}
+                className={({ isActive }) =>
+                  `sidebar-link ${isActive ? "active" : ""}`
+                }
               >
                 <Icon size={19} />
                 <span>{item.label}</span>
-              </a>
+              </NavLink>
             );
           })}
+
+          <div className="sidebar-link" style={{ opacity: 0.5 }}>
+            <Package size={19} />
+            <span>Stocks (Coming Soon)</span>
+          </div>
+
+          <div className="sidebar-link" style={{ opacity: 0.5 }}>
+            <ClipboardList size={19} />
+            <span>Orders (Coming Soon)</span>
+          </div>
         </nav>
       </div>
 
